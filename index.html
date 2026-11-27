@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de IMC</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="fundo">
+        <div class="container-app">
+            <h1>calculadora imc</h1>
+            <div id="resultado-imc">Insira seus dados</div>
+            <div class="imc-box">
+                <div class="input-grupo">
+                    <label for="peso">Peso (ex: 70)</label>
+                    <input type="number" id="peso" placeholder="Digite seu peso em kg">
+                </div>
+                <div class="input-grupo">
+                    <label for="altura">Altura (ex: 1.75)</label>
+                    <input type="number" id="altura" step="0.01" placeholder="Digite sua altura em metros">
+                </div>
+                <button class="btn-imc" onclick="calcularIMC()">Calcular IMC</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function calcularIMC() {
+            let peso = parseFloat(document.getElementById('peso').value);
+            let altura = parseFloat(document.getElementById('altura').value);
+            let visor = document.getElementById('resultado-imc');
+
+            if (!peso || !altura || peso <= 0 || altura <= 0) {
+                visor.innerHTML = "Preencha peso e altura válidos!";
+                return;
+            }
+
+            let imc = peso / (altura * altura);
+            let classificacao = "";
+
+            if (imc < 18.5) {
+                classificacao = "Abaixo do peso";
+            } else if (imc < 25) {
+                classificacao = "Peso normal";
+            } else if (imc < 30) {
+                classificacao = "Sobrepeso";
+            } else {
+                classificacao = "Obesidade";
+            }
+
+            visor.innerHTML = `IMC: ${imc.toFixed(2)} (${classificacao})`;
+        }
+    </script>
+</body>
+</html>
